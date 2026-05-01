@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoe老師的互動教室</title>
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --success-color: #52C41A;
+            --bg-color: #F5F7FA;
+            --card-bg: #FFFFFF;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px; /* 手機友善寬度 */
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: transform 0.2s;
+        }
+
+        h2 { color: var(--primary-color); margin-top: 0; font-size: 1.2rem; }
+        p { color: #666; line-height: 1.5; }
+
+        .option-select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #EEE;
+            font-size: 1rem;
+            margin-top: 15px;
+            appearance: none; /* 移除預設樣式 */
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="%23999"><path d="M2 4l4 4 4-4z"/></svg>') no-repeat right 12px center;
+            background-color: white;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .btn-check {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 引導式教學卡片 -->
+    <div class="card">
+        <h2>🔍 思考挑戰：因材網模式</h2>
+        <p>在「四學」模式中，學生最先進行的步驟是什麼呢？</p>
+        
+        <select id="quiz-select" class="option-select">
+            <option value="">請選擇答案...</option>
+            <option value="A">組內共學</option>
+            <option value="B">自主學習</option>
+            <option value="C">組間互學</option>
+            <option value="D">教師導學</option>
+        </select>
+
+        <button class="btn-check" onclick="checkAnswer()">提交答案</button>
+        
+        <div id="feedback-area" class="feedback"></div>
+    </div>
+</div>
+
+<script>
+    function checkAnswer() {
+        const select = document.getElementById('quiz-select');
+        const feedback = document.getElementById('feedback-area');
+        
+        if (select.value === 'B') {
+            feedback.style.display = 'block';
+            feedback.style.backgroundColor = '#E6F7FF';
+            feedback.style.color = '#1890FF';
+            feedback.innerHTML = '🎉 太棒了！自主學習是培養自學能力的關鍵第一步。';
+        } else if (select.value === "") {
+            alert("請先選擇一個選項喔！");
+        } else {
+            feedback.style.display = 'block';
+            feedback.style.backgroundColor = '#FFF1F0';
+            feedback.style.color = '#F5222D';
+            feedback.innerHTML = '💡 再想一下，四學的順序是：自、共、互、導。';
+        }
+    }
+</script>
+
+</body>
+</html>
